@@ -1,0 +1,11 @@
+# Dependencies & Logs
+node_modules/
+npm-debug.log*
+*.log
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp

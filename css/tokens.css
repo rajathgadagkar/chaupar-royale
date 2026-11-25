@@ -1,0 +1,44 @@
+/**
+ * Design tokens for Chaupar Royale (Obsidian & Burnished Gold aesthetic).
+ * Author: Rajath Gadagkar <rajathgadagkar@gmail.com>
+ */
+
+:root {
+  /* Core Surfaces */
+  --bg-canvas: #0b0e17;
+  --bg-surface: #131826;
+  --bg-elevated: #1b2236;
+  --bg-tile: #222b44;
+  --bg-tile-safe: #2b3554;
+
+  /* Borders & Accents */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-gold: rgba(212, 175, 55, 0.42);
+  --gold-main: #d4af37;
+  --gold-bright: #f7d774;
+  --gold-soft: rgba(212, 175, 55, 0.14);
+
+  /* Typography */
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Faction Jewels */
+  --ruby: #e63946;
+  --ruby-soft: rgba(230, 57, 70, 0.2);
+  --amber: #f4a261;
+  --amber-soft: rgba(244, 162, 97, 0.2);
+  --emerald: #2a9d8f;
+  --emerald-soft: rgba(42, 157, 143, 0.2);
+  --sapphire: #3a86ff;
+  --sapphire-soft: rgba(58, 134, 255, 0.2);
+
+  /* Elevation & Radius */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.42);
+  --shadow-board: 0 18px 48px rgba(0, 0, 0, 0.6);
+}

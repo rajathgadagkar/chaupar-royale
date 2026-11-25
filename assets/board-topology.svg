@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
+  <rect width="820" height="420" rx="16" fill="#0d121f" stroke="#2a3552" stroke-width="1.5"/>
+  <text x="410" y="34" text-anchor="middle" fill="#f7d774" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1">15×15 CRUCIFORM BOARD TOPOLOGY &amp; 56-STEP LIFECYCLE</text>
+
+  <!-- Left: Mini Cruciform Board Diagram -->
+  <g transform="translate(55, 58)">
+    <rect x="0" y="0" width="300" height="300" rx="12" fill="#151c2e" stroke="#d4af37" stroke-width="2"/>
+    <!-- 4 Corner Sanctuaries -->
+    <rect x="10" y="10" width="110" height="110" rx="8" fill="rgba(230,57,70,0.28)" stroke="#e63946" stroke-width="1.5"/>
+    <text x="65" y="70" text-anchor="middle" fill="#ff8a93" font-family="system-ui, sans-serif" font-size="13" font-weight="700">RUBY</text>
+    <text x="65" y="88" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #0</text>
+
+    <rect x="180" y="10" width="110" height="110" rx="8" fill="rgba(244,162,97,0.28)" stroke="#f4a261" stroke-width="1.5"/>
+    <text x="235" y="70" text-anchor="middle" fill="#ffd166" font-family="system-ui, sans-serif" font-size="13" font-weight="700">AMBER</text>
+    <text x="235" y="88" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #13</text>
+
+    <rect x="180" y="180" width="110" height="110" rx="8" fill="rgba(42,157,143,0.28)" stroke="#2a9d8f" stroke-width="1.5"/>
+    <text x="235" y="240" text-anchor="middle" fill="#52e0c4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EMERALD</text>
+    <text x="235" y="258" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #26</text>
+
+    <rect x="10" y="180" width="110" height="110" rx="8" fill="rgba(58,134,255,0.28)" stroke="#3a86ff" stroke-width="1.5"/>
+    <text x="65" y="240" text-anchor="middle" fill="#7cb2ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SAPPHIRE</text>
+    <text x="65" y="258" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #39</text>
+
+    <!-- Home Lanes -->
+    <rect x="28" y="140" width="92" height="20" rx="4" fill="rgba(230,57,70,0.45)"/>
+    <rect x="140" y="28" width="20" height="92" rx="4" fill="rgba(244,162,97,0.45)"/>
+    <rect x="180" y="140" width="92" height="20" rx="4" fill="rgba(42,157,143,0.45)"/>
+    <rect x="140" y="180" width="20" height="92" rx="4" fill="rgba(58,134,255,0.45)"/>
+
+    <!-- Central Charkoni -->
+    <rect x="122" y="122" width="56" height="56" rx="6" fill="#111726" stroke="#f7d774" stroke-width="2"/>
+    <text x="150" y="157" text-anchor="middle" fill="#f7d774" font-size="22">♛</text>
+
+    <!-- Safe Stars -->
+    <text x="34" y="135" fill="#f7d774" font-size="13">★</text>
+    <text x="126" y="55" fill="#f7d774" font-size="13">✦</text>
+    <text x="163" y="36" fill="#f7d774" font-size="13">★</text>
+    <text x="242" y="135" fill="#f7d774" font-size="13">✦</text>
+    <text x="258" y="174" fill="#f7d774" font-size="13">★</text>
+    <text x="163" y="254" fill="#f7d774" font-size="13">✦</text>
+    <text x="126" y="274" fill="#f7d774" font-size="13">★</text>
+    <text x="48" y="174" fill="#f7d774" font-size="13">✦</text>
+  </g>
+
+  <!-- Right: Token Step Lifecycle -->
+  <g transform="translate(400, 68)">
+    <text x="0" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Token Progression Pipeline</text>
+
+    <rect x="0" y="34" width="370" height="54" rx="10" fill="#172036" stroke="#475569"/>
+    <text x="16" y="57" fill="#f7d774" font-family="monospace" font-size="12.5" font-weight="700">1. BASE SANCTUARY (stepsTaken = -1)</text>
+    <text x="16" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Roll a 6 on either die to deploy onto Start Castle (#startIndex).</text>
+
+    <rect x="0" y="102" width="370" height="62" rx="10" fill="#172036" stroke="#3a86ff"/>
+    <text x="16" y="125" fill="#7cb2ff" font-family="monospace" font-size="12.5" font-weight="700">2. OUTER TRACK (stepsTaken = 0..50)</text>
+    <text x="16" y="144" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Clockwise 52-square ring. Captures active outside the 8 Safe</text>
+    <text x="16" y="158" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Sanctuaries: {0, 8, 13, 21, 26, 34, 39, 47}.</text>
+
+    <rect x="0" y="178" width="370" height="54" rx="10" fill="#172036" stroke="#2a9d8f"/>
+    <text x="16" y="201" fill="#52e0c4" font-family="monospace" font-size="12.5" font-weight="700">3. COLORED HOME LANE (stepsTaken = 51..55)</text>
+    <text x="16" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Private 5-tile sanctuary corridor immune to opponent captures.</text>
+
+    <rect x="0" y="246" width="370" height="54" rx="10" fill="#172036" stroke="#d4af37"/>
+    <text x="16" y="269" fill="#f7d774" font-family="monospace" font-size="12.5" font-weight="700">4. CHARKONI CROWN (stepsTaken = 56)</text>
+    <text x="16" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Exact roll required. Awards Bonus Roll; 4 crowned tokens = Victory.</text>
+  </g>
+</svg>

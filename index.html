@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Chaupar Royale — A modern, modular web implementation of royal Pachisi with dual-dice tactical splitting, 2–4 player human/AI matches, safe sanctuaries, and captures." />
+  <meta name="author" content="Rajath Gadagkar" />
+  <title>Chaupar Royale — Strategic Dual-Dice Pachisi</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__brand">
+      <img src="favicon.svg" alt="" class="topbar__logo" width="32" height="32" />
+      <div>
+        <h1 class="topbar__title">Chaupar Royale</h1>
+        <p class="topbar__subtitle">Dual-Dice Royal Pachisi Arena</p>
+      </div>
+    </div>
+
+    <div class="topbar__status">
+      <span id="turnNumber" class="status-chip">Turn 1</span>
+      <span id="turnBadge" class="status-chip status-chip--turn">Ruby</span>
+    </div>
+
+    <div class="topbar__actions">
+      <button type="button" id="rulesBtn" class="btn btn--ghost">Rules</button>
+      <button type="button" id="soundToggleBtn" class="btn btn--ghost" aria-pressed="true">🔊 Sound On</button>
+      <button type="button" id="newMatchBtn" class="btn btn--gold">New Match</button>
+    </div>
+  </header>
+
+  <main class="arena">
+    <!-- Left Sidebar: Factions & Legend -->
+    <aside class="panel panel--left" aria-label="Player Roster and Legend">
+      <section class="panel__section">
+        <h2 class="panel__heading">Houses &amp; Progress</h2>
+        <div id="playerRoster" class="roster-list"></div>
+      </section>
+
+      <section class="panel__section">
+        <h2 class="panel__heading">Board Legend</h2>
+        <ul class="legend-list">
+          <li><span class="legend-icon legend-icon--gold">★</span> Start &amp; Safe Sanctuary (Protected)</li>
+          <li><span class="legend-icon legend-icon--gold">✦</span> Mid-Arm Safe Castle</li>
+          <li><span class="legend-icon legend-icon--gold">♛</span> Charkoni Crown (Exact Finish)</li>
+          <li><span class="legend-icon legend-icon--crimson">⚔</span> Capture Opponent (+Bonus Roll)</li>
+        </ul>
+      </section>
+
+      <section class="panel__section">
+        <h2 class="panel__heading">Shortcuts</h2>
+        <div class="shortcuts-grid">
+          <span><kbd>Space</kbd> Roll Dice</span>
+          <span><kbd>1–9</kbd> Pick Move</span>
+          <span><kbd>M</kbd> Mute Audio</span>
+          <span><kbd>N</kbd> New Match</span>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Center Stage: 15x15 Royal Cruciform Board -->
+    <section class="board-stage" aria-label="Chaupar Royale Game Board">
+      <div id="boardGrid" class="board-grid" role="grid" aria-label="15 by 15 Pachisi Board"></div>
+    </section>
+
+    <!-- Right Sidebar: Dice Tray, Tactical Moves & Chronicle -->
+    <aside class="panel panel--right" aria-label="Dice, Moves, and Event Chronicle">
+      <section class="panel__section">
+        <h2 class="panel__heading">Royal Dice Tray</h2>
+        <div class="dice-tray">
+          <div id="dieA" class="die" aria-label="First die"></div>
+          <div id="dieB" class="die" aria-label="Second die"></div>
+        </div>
+        <p id="diceSummary" class="dice-summary">Press Roll Dice (or Space) to begin</p>
+        <button type="button" id="rollBtn" class="btn btn--roll">Roll Dice</button>
+      </section>
+
+      <section class="panel__section panel__section--moves">
+        <h2 class="panel__heading">Tactical Moves</h2>
+        <p id="movesHint" class="moves-hint">Roll the dice to generate tactical moves.</p>
+        <div id="movesContainer" class="moves-list"></div>
+      </section>
+
+      <section class="panel__section panel__section--chronicle">
+        <h2 class="panel__heading">Match Chronicle</h2>
+        <ol id="chronicleList" class="chronicle"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Chaupar Royale • Crafted by <strong>Rajath Gadagkar</strong></span>
+    <span>Pure ES Modules • Zero External Runtime Dependencies</span>
+  </footer>
+
+  <!-- Match Setup Modal -->
+  <div id="setupModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="setupTitle">
+    <div class="modal__card">
+      <div class="modal__header">
+        <h2 id="setupTitle">Configure New Match</h2>
+        <button type="button" id="closeSetupBtn" class="btn btn--icon" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body">
+        <label class="field-label" for="playerCountSelect">Number of Houses</label>
+        <select id="playerCountSelect" class="select-input">
+          <option value="2" selected>2 Houses (Opposite Diagonals)</option>
+          <option value="3">3 Houses</option>
+          <option value="4">4 Houses (Full Arena)</option>
+        </select>
+
+        <div id="seatConfigList" class="seat-list"></div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" id="startMatchBtn" class="btn btn--gold btn--full">Start Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rulesModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rulesTitle">
+    <div class="modal__card">
+      <div class="modal__header">
+        <h2 id="rulesTitle">How to Play Chaupar Royale</h2>
+        <button type="button" id="closeRulesBtn" class="btn btn--icon" aria-label="Close">✕</button>
+      </div>
+      <div class="modal__body rules-body">
+        <p><strong>Objective:</strong> Race all <strong>4 tokens</strong> clockwise around the 52-square perimeter, up your 5-square Home Lane, and into the central <strong>Charkoni (♛)</strong>.</p>
+        <ul>
+          <li><strong>Deploying Tokens:</strong> Roll a <strong>6</strong> on either die to deploy a token from your Sanctuary onto your Start Castle (★).</li>
+          <li><strong>Dual-Dice Splitting:</strong> Spend Die A and Die B on separate tokens, or combine both dice onto a single active token for a rapid burst.</li>
+          <li><strong>Captures (⚔):</strong> Landing on an opponent's token on any unprotected square sends it back to their Sanctuary and grants you a <strong>Bonus Roll</strong>.</li>
+          <li><strong>Safe Sanctuaries (★ / ✦):</strong> 8 marked castles protect all tokens standing on them—multiple houses may safely share a sanctuary.</li>
+          <li><strong>Doubles &amp; Crown Bonus:</strong> Rolling doubles or crowning a token in the Charkoni grants a bonus roll. Rolling 3 consecutive doubles forfeits the turn.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Victory Modal -->
+  <div id="victoryModal" class="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="victoryTitle">
+    <div class="modal__card modal__card--victory">
+      <div class="victory-crown">♛</div>
+      <h2 id="victoryTitle">Victory!</h2>
+      <p id="victorySubtitle" class="victory-subtitle"></p>
+      <div id="victoryStats" class="victory-stats"></div>
+      <button type="button" id="rematchBtn" class="btn btn--gold btn--full">Play Again</button>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

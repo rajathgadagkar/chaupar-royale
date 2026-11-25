@@ -1,0 +1,28 @@
+{
+  "name": "chaupar-royale",
+  "version": "1.0.0",
+  "description": "Chaupar Royale — A modern, modular web implementation of royal Pachisi with dual-dice tactical splitting, 2–4 player human/AI matches, safe sanctuaries, captures, Web Audio synthesis, and deterministic engine tests.",
+  "type": "module",
+  "author": "Rajath Gadagkar <rajathgadagkar@gmail.com>",
+  "license": "MIT",
+  "keywords": [
+    "pachisi",
+    "chaupar",
+    "board-game",
+    "ludo",
+    "strategy-game",
+    "javascript",
+    "es-modules",
+    "css-grid",
+    "ai-bot",
+    "web-audio",
+    "github-pages"
+  ],
+  "scripts": {
+    "test": "node --test tests/engine.test.js",
+    "serve": "python3 -m http.server 8080"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
