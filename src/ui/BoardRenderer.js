@@ -58,7 +58,7 @@ export class BoardRenderer {
 
       const title = document.createElement('span');
       title.className = 'sanctuary__label';
-      title.textContent = `${faction.emblem} ${faction.name}`;
+      title.textContent = faction.name;
       inner.appendChild(title);
 
       const slotsGrid = document.createElement('div');
@@ -94,14 +94,14 @@ export class BoardRenderer {
         cell.classList.add(`tile--start-${startFaction}`);
         const badge = document.createElement('span');
         badge.className = 'tile__glyph tile__glyph--start';
-        badge.textContent = '★';
-        badge.title = `${FACTIONS[startFaction].name} Start Sanctuary`;
+        badge.textContent = '✕';
+        badge.title = `${FACTIONS[startFaction].name} Start (Safe Castle)`;
         cell.appendChild(badge);
       } else if (SAFE_TRACK_INDICES.has(idx)) {
         const star = document.createElement('span');
         star.className = 'tile__glyph tile__glyph--star';
-        star.textContent = '✦';
-        star.title = 'Safe Sanctuary (No Captures)';
+        star.textContent = '✕';
+        star.title = 'Safe Castle (No Captures)';
         cell.appendChild(star);
       }
 
@@ -148,14 +148,14 @@ export class BoardRenderer {
 
     charkoni.innerHTML = `
       <svg class="charkoni__bg" viewBox="0 0 120 120" aria-hidden="true">
-        <polygon points="0,0 60,60 0,120" fill="rgba(230,57,70,0.28)" />
-        <polygon points="0,0 120,0 60,60" fill="rgba(244,162,97,0.28)" />
-        <polygon points="120,0 120,120 60,60" fill="rgba(42,157,143,0.28)" />
-        <polygon points="0,120 120,120 60,60" fill="rgba(58,134,255,0.28)" />
-        <line x1="0" y1="0" x2="120" y2="120" stroke="rgba(212,175,55,0.45)" stroke-width="1.5"/>
-        <line x1="120" y1="0" x2="0" y2="120" stroke="rgba(212,175,55,0.45)" stroke-width="1.5"/>
-        <polygon points="60,40 76,60 60,80 44,60" fill="#141824" stroke="#d4af37" stroke-width="2"/>
-        <text x="60" y="65" text-anchor="middle" fill="#f7d774" font-size="16" font-weight="700">♛</text>
+        <polygon points="0,0 60,60 0,120" fill="#f6e1de" />
+        <polygon points="0,0 120,0 60,60" fill="#f8ead3" />
+        <polygon points="120,0 120,120 60,60" fill="#dceee7" />
+        <polygon points="0,120 120,120 60,60" fill="#dee8f4" />
+        <line x1="0" y1="0" x2="120" y2="120" stroke="#3b2b20" stroke-width="1.2" stroke-opacity="0.45"/>
+        <line x1="120" y1="0" x2="0" y2="120" stroke="#3b2b20" stroke-width="1.2" stroke-opacity="0.45"/>
+        <polygon points="60,44 76,60 60,76 44,60" fill="#faf7f0" stroke="#3b2b20" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="4" fill="#3b2b20"/>
       </svg>
     `;
 

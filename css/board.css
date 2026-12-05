@@ -1,83 +1,67 @@
 /**
- * 15x15 Royal Cruciform Board, Sanctuaries, Home Lanes, Charkoni, and SVG-like jewel tokens.
+ * 15x15 Cruciform Chaupar Board — oiled walnut border, woven linen cloth cells,
+ * cross-hatched safe castles, and turned-wood lacquered tokens.
  * Author: Rajath Gadagkar <rajathgadagkar@gmail.com>
  */
 
 .board-grid {
   width: 100%;
-  max-width: 630px;
+  max-width: 620px;
   aspect-ratio: 1 / 1;
   display: grid;
   grid-template-columns: repeat(15, 1fr);
   grid-template-rows: repeat(15, 1fr);
-  gap: 2px;
+  gap: 1px;
   padding: 10px;
-  background: linear-gradient(145deg, #192035, #0f1320);
-  border: 2px solid var(--border-gold);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-board), inset 0 0 28px rgba(212, 175, 55, 0.08);
+  background-color: var(--bg-board-frame);
+  border-radius: 10px;
+  box-shadow: var(--shadow-board);
   position: relative;
 }
 
-/* Corner Sanctuaries (6x6 each) */
+/* Corner Yards (6x6 each) */
 .sanctuary {
-  border-radius: 12px;
   padding: 8%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1.5px solid var(--border-subtle);
-  transition: box-shadow 0.25s ease, opacity 0.25s ease, border-color 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
-.sanctuary--ruby {
-  background: linear-gradient(145deg, rgba(230, 57, 70, 0.26), rgba(230, 57, 70, 0.08));
-  border-color: rgba(230, 57, 70, 0.45);
-}
-
-.sanctuary--amber {
-  background: linear-gradient(145deg, rgba(244, 162, 97, 0.26), rgba(244, 162, 97, 0.08));
-  border-color: rgba(244, 162, 97, 0.45);
-}
-
-.sanctuary--emerald {
-  background: linear-gradient(145deg, rgba(42, 157, 143, 0.26), rgba(42, 157, 143, 0.08));
-  border-color: rgba(42, 157, 143, 0.45);
-}
-
-.sanctuary--sapphire {
-  background: linear-gradient(145deg, rgba(58, 134, 255, 0.26), rgba(58, 134, 255, 0.08));
-  border-color: rgba(58, 134, 255, 0.45);
-}
+.sanctuary--ruby { background-color: var(--ruby-tint); }
+.sanctuary--amber { background-color: var(--amber-tint); }
+.sanctuary--emerald { background-color: var(--emerald-tint); }
+.sanctuary--sapphire { background-color: var(--sapphire-tint); }
 
 .sanctuary--inactive {
-  opacity: 0.32;
-  filter: grayscale(0.45);
+  opacity: 0.42;
+  filter: saturate(0.25);
 }
 
-.sanctuary--active-turn {
-  box-shadow: 0 0 0 2px var(--gold-bright), 0 0 22px rgba(247, 215, 116, 0.25);
+.sanctuary--active-turn .sanctuary__yard {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 
 .sanctuary__yard {
   width: 100%;
   height: 100%;
-  background: rgba(11, 14, 23, 0.72);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  background: var(--bg-tile);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
   padding: 8%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .sanctuary__label {
-  font-size: clamp(0.6rem, 1.1vw, 0.78rem);
+  font-family: var(--font-serif);
+  font-size: clamp(0.65rem, 1.15vw, 0.84rem);
   font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
+  color: var(--ink);
 }
 
 .sanctuary__slots {
@@ -92,55 +76,54 @@
 }
 
 .sanctuary__slot {
-  width: 78%;
+  width: 76%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px dashed rgba(255, 255, 255, 0.16);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-/* Track & Home Tiles */
+/* Perimeter Track & Home Lanes */
 .tile {
   position: relative;
-  border-radius: 4px;
-  background: var(--bg-tile);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background-color: var(--bg-tile);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: visible;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  transition: background-color 0.15s ease;
 }
 
+/* Traditional cross-stitched safe castle */
 .tile--safe {
-  background: var(--bg-tile-safe);
-  border-color: rgba(212, 175, 55, 0.32);
+  background-color: var(--bg-tile-safe);
 }
 
-.tile--start-ruby { background: rgba(230, 57, 70, 0.34); border-color: var(--ruby); }
-.tile--start-amber { background: rgba(244, 162, 97, 0.34); border-color: var(--amber); }
-.tile--start-emerald { background: rgba(42, 157, 143, 0.34); border-color: var(--emerald); }
-.tile--start-sapphire { background: rgba(58, 134, 255, 0.34); border-color: var(--sapphire); }
+.tile--start-ruby { background-color: var(--ruby-tint); }
+.tile--start-amber { background-color: var(--amber-tint); }
+.tile--start-emerald { background-color: var(--emerald-tint); }
+.tile--start-sapphire { background-color: var(--sapphire-tint); }
 
-.tile--home-ruby { background: var(--ruby-soft); border-color: rgba(230, 57, 70, 0.42); }
-.tile--home-amber { background: var(--amber-soft); border-color: rgba(244, 162, 97, 0.42); }
-.tile--home-emerald { background: var(--emerald-soft); border-color: rgba(42, 157, 143, 0.42); }
-.tile--home-sapphire { background: var(--sapphire-soft); border-color: rgba(58, 134, 255, 0.42); }
+.tile--home-ruby { background-color: var(--ruby-tint); }
+.tile--home-amber { background-color: var(--amber-tint); }
+.tile--home-emerald { background-color: var(--emerald-tint); }
+.tile--home-sapphire { background-color: var(--sapphire-tint); }
 
 .tile__glyph {
   position: absolute;
-  font-size: clamp(0.62rem, 1.25vw, 0.9rem);
+  font-size: clamp(0.62rem, 1.2vw, 0.88rem);
   pointer-events: none;
   user-select: none;
-  opacity: 0.72;
+  line-height: 1;
 }
 
 .tile__glyph--start,
 .tile__glyph--star {
-  color: var(--gold-bright);
+  color: rgba(59, 43, 32, 0.36);
+  font-weight: 400;
 }
 
 .tile__glyph--ruby { color: var(--ruby); font-weight: 700; }
@@ -168,14 +151,12 @@
   place-items: center;
 }
 
-/* Central 3x3 Charkoni Throne */
+/* Central 3x3 Charkoni */
 .charkoni {
   position: relative;
-  border-radius: 8px;
-  border: 1.5px solid var(--gold-main);
   overflow: hidden;
-  background: #121726;
-  transition: box-shadow 0.25s ease;
+  background: var(--bg-tile);
+  transition: box-shadow 0.2s ease;
 }
 
 .charkoni__bg {
@@ -202,46 +183,46 @@
 .charkoni__zone--sapphire { left: 33%; bottom: 2%; }
 
 .charkoni--target {
-  box-shadow: 0 0 0 3px var(--gold-bright), 0 0 26px rgba(247, 215, 116, 0.65);
+  box-shadow: inset 0 0 0 3px var(--ink);
 }
 
 /* Destination Preview Highlights */
 .tile--target {
-  box-shadow: inset 0 0 0 2px var(--gold-bright), 0 0 14px rgba(247, 215, 116, 0.55);
-  background: rgba(247, 215, 116, 0.26) !important;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  background-color: #e4d8be !important;
   z-index: 4;
 }
 
 .tile--target-capture {
-  box-shadow: inset 0 0 0 2px #ff4d5a, 0 0 16px rgba(255, 77, 90, 0.72);
-  background: rgba(255, 77, 90, 0.34) !important;
+  box-shadow: inset 0 0 0 2px var(--ruby);
+  background-color: #f3c6c2 !important;
   z-index: 4;
 }
 
-/* Tokens */
+/* Turned-Wood Lacquered Pawns */
 .token {
-  width: 78%;
-  height: 78%;
+  width: 76%;
+  height: 76%;
   border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.88);
+  border: 2px solid #faf7f0;
   color: #fff;
-  font-weight: 800;
-  font-size: clamp(0.55rem, 1vw, 0.78rem);
+  font-weight: 700;
+  font-size: clamp(0.54rem, 0.95vw, 0.74rem);
   font-family: var(--font-mono);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   cursor: default;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), inset 0 2px 3px rgba(255, 255, 255, 0.35);
-  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  box-shadow: 0 2px 4px rgba(34, 29, 24, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
 .tile__stack--multi .token,
 .charkoni__zone .token {
   width: 90%;
   height: 90%;
-  font-size: clamp(0.45rem, 0.75vw, 0.62rem);
+  font-size: clamp(0.45rem, 0.72vw, 0.6rem);
   border-width: 1.5px;
 }
 
@@ -250,24 +231,20 @@
   height: 18px;
 }
 
-.token--ruby { background: radial-gradient(circle at 32% 30%, #ff7582, var(--ruby) 70%); }
-.token--amber { background: radial-gradient(circle at 32% 30%, #ffe08a, #d97706 72%); color: #1b1305; }
-.token--emerald { background: radial-gradient(circle at 32% 30%, #6ef2d6, var(--emerald) 70%); color: #06221e; }
-.token--sapphire { background: radial-gradient(circle at 32% 30%, #8ec1ff, var(--sapphire) 70%); }
+.token--ruby { background-color: var(--ruby); }
+.token--amber { background-color: var(--amber); }
+.token--emerald { background-color: var(--emerald); }
+.token--sapphire { background-color: var(--sapphire); }
 
 .token--selectable {
   cursor: pointer;
-  animation: pulseToken 1.3s ease-in-out infinite;
+  outline: 2px dashed var(--ink);
+  outline-offset: 2px;
 }
 
 .token--selectable:hover,
 .token--preview {
-  transform: scale(1.18);
-  box-shadow: 0 0 0 3px var(--gold-bright), 0 6px 14px rgba(0, 0, 0, 0.65);
+  transform: scale(1.14);
+  box-shadow: 0 4px 10px rgba(34, 29, 24, 0.42);
   z-index: 6;
-}
-
-@keyframes pulseToken {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(247, 215, 116, 0.75), 0 3px 8px rgba(0, 0, 0, 0.5); }
-  50% { box-shadow: 0 0 0 4px rgba(247, 215, 116, 0.2), 0 4px 10px rgba(0, 0, 0, 0.6); }
 }

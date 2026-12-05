@@ -1,44 +1,43 @@
 /**
- * Design tokens for Chaupar Royale (Obsidian & Burnished Gold aesthetic).
+ * Design tokens — warm unbleached linen, walnut wood, and mineral pigments.
  * Author: Rajath Gadagkar <rajathgadagkar@gmail.com>
  */
 
 :root {
-  /* Core Surfaces */
-  --bg-canvas: #0b0e17;
-  --bg-surface: #131826;
-  --bg-elevated: #1b2236;
-  --bg-tile: #222b44;
-  --bg-tile-safe: #2b3554;
+  /* Paper & Wood Surfaces */
+  --bg-page: #f5f1e8;
+  --bg-panel: #fbf9f4;
+  --bg-subtle: #eee8dc;
+  --bg-board-frame: #3b2b20;
+  --bg-tile: #faf7f0;
+  --bg-tile-safe: #efe8d8;
 
-  /* Borders & Accents */
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-gold: rgba(212, 175, 55, 0.42);
-  --gold-main: #d4af37;
-  --gold-bright: #f7d774;
-  --gold-soft: rgba(212, 175, 55, 0.14);
+  /* Ink & Rules */
+  --ink: #221d18;
+  --ink-muted: #665d53;
+  --ink-faint: #8f8579;
+  --border: #dcd3c4;
+  --border-strong: #bfb39f;
+  --accent: #3b2b20;
 
   /* Typography */
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
 
-  /* Faction Jewels */
-  --ruby: #e63946;
-  --ruby-soft: rgba(230, 57, 70, 0.2);
-  --amber: #f4a261;
-  --amber-soft: rgba(244, 162, 97, 0.2);
-  --emerald: #2a9d8f;
-  --emerald-soft: rgba(42, 157, 143, 0.2);
-  --sapphire: #3a86ff;
-  --sapphire-soft: rgba(58, 134, 255, 0.2);
+  /* Mineral Pigment Factions */
+  --ruby: #b8322a;
+  --ruby-tint: #f6e1de;
+  --amber: #c97a16;
+  --amber-tint: #f8ead3;
+  --emerald: #1e7a5c;
+  --emerald-tint: #dceee7;
+  --sapphire: #26538d;
+  --sapphire-tint: #dee8f4;
 
-  /* Elevation & Radius */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
-  --shadow-panel: 0 12px 32px rgba(0, 0, 0, 0.42);
-  --shadow-board: 0 18px 48px rgba(0, 0, 0, 0.6);
+  /* Geometry */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --shadow-board: 0 10px 28px rgba(42, 30, 18, 0.16);
+  --shadow-modal: 0 18px 42px rgba(24, 18, 12, 0.24);
 }

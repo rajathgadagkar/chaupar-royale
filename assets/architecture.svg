@@ -1,81 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 420" width="920" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 370" width="880" height="370">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0f1422"/>
-      <stop offset="100%" stop-color="#0a0d16"/>
-    </linearGradient>
-    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#f7d774"/>
-      <stop offset="100%" stop-color="#d4af37"/>
-    </linearGradient>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d4af37"/>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b2b20"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7a6f63"/>
     </marker>
   </defs>
 
-  <rect width="920" height="420" rx="16" fill="url(#bg)" stroke="#2a3552" stroke-width="1.5"/>
-  <text x="460" y="38" text-anchor="middle" fill="#f7d774" font-family="system-ui, sans-serif" font-size="18" font-weight="700" letter-spacing="1.2">CHAUPAR ROYALE — MODULAR EVENT-DRIVEN ARCHITECTURE</text>
+  <!-- Clean light paper background -->
+  <rect width="880" height="370" fill="#fbfaf7" stroke="#dcd3c4" stroke-width="1"/>
 
-  <!-- Config Layer -->
-  <rect x="40" y="70" width="210" height="100" rx="12" fill="#171f33" stroke="#d4af37" stroke-width="1.5"/>
-  <text x="145" y="98" text-anchor="middle" fill="#f7d774" font-family="system-ui, sans-serif" font-size="13" font-weight="700">CONFIGURATION</text>
-  <text x="145" y="122" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">boardConfig.js</text>
-  <text x="145" y="144" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">52 Track • 8 Castles • 4 Houses</text>
+  <!-- Subtle title -->
+  <text x="32" y="36" fill="#221d18" font-family="Georgia, serif" font-size="16" font-weight="700">Module Architecture</text>
+  <text x="32" y="54" fill="#665d53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">DOM-free rules engine shared directly between browser UI and Node.js test suite</text>
 
-  <!-- Pure Engine Layer -->
-  <rect x="305" y="65" width="310" height="295" rx="14" fill="#141b2d" stroke="#3a86ff" stroke-width="1.8"/>
-  <text x="460" y="92" text-anchor="middle" fill="#7cb2ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">PURE ENGINE (DOM-FREE • TESTABLE)</text>
+  <!-- Left column: Config & Tests -->
+  <rect x="32" y="80" width="192" height="106" rx="4" fill="#f5f1e8" stroke="#bfb39f" stroke-width="1.2"/>
+  <text x="46" y="102" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">CONFIG</text>
+  <line x1="46" y1="110" x2="210" y2="110" stroke="#dcd3c4" stroke-width="1"/>
+  <text x="46" y="130" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">boardConfig.js</text>
+  <text x="46" y="150" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">52-cell track coordinates</text>
+  <text x="46" y="166" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">8 safe castles &amp; 4 factions</text>
 
-  <rect x="328" y="110" width="264" height="54" rx="8" fill="#1c2640" stroke="#3a86ff" stroke-width="1"/>
-  <text x="460" y="133" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="12.5" font-weight="700">GameEngine.js</text>
-  <text x="460" y="152" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">FSM: AWAITING_ROLL → SELECT_MOVE → GAME_OVER</text>
+  <rect x="32" y="216" width="192" height="118" rx="4" fill="#f5f1e8" stroke="#bfb39f" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="46" y="238" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">TESTS (NODE.JS)</text>
+  <line x1="46" y1="246" x2="210" y2="246" stroke="#dcd3c4" stroke-width="1"/>
+  <text x="46" y="266" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="12" font-weight="600">tests/engine.test.js</text>
+  <text x="46" y="286" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Injected seeded PRNG</text>
+  <text x="46" y="302" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Rule edge cases &amp; 4P bot</text>
+  <text x="46" y="318" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">full-match simulation</text>
 
-  <rect x="328" y="178" width="124" height="56" rx="8" fill="#1c2640" stroke="#475569" stroke-width="1"/>
-  <text x="390" y="202" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="11.5">MoveValidator.js</text>
-  <text x="390" y="220" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Split / Combined Dice</text>
+  <!-- Center column: Pure Engine -->
+  <rect x="276" y="80" width="320" height="254" rx="4" fill="#ffffff" stroke="#3b2b20" stroke-width="1.5"/>
+  <text x="292" y="102" fill="#3b2b20" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700">CORE ENGINE  (src/engine/)</text>
+  <line x1="292" y1="110" x2="580" y2="110" stroke="#dcd3c4" stroke-width="1"/>
 
-  <rect x="468" y="178" width="124" height="56" rx="8" fill="#1c2640" stroke="#475569" stroke-width="1"/>
-  <text x="530" y="202" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="11.5">HeuristicAI.js</text>
-  <text x="530" y="220" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Threat &amp; Tempo Eval</text>
+  <rect x="292" y="124" width="288" height="50" rx="3" fill="#f5f1e8" stroke="#3b2b20" stroke-width="1"/>
+  <text x="306" y="144" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="12.5" font-weight="700">GameEngine.js</text>
+  <text x="306" y="162" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Turn FSM · state snapshots · event emitter</text>
 
-  <rect x="328" y="248" width="80" height="46" rx="8" fill="#1c2640" stroke="#475569" stroke-width="1"/>
-  <text x="368" y="275" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Piece.js</text>
+  <rect x="292" y="188" width="138" height="52" rx="3" fill="#fbfaf7" stroke="#bfb39f" stroke-width="1"/>
+  <text x="304" y="209" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">MoveValidator.js</text>
+  <text x="304" y="227" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5">Split &amp; combined dice</text>
 
-  <rect x="420" y="248" width="80" height="46" rx="8" fill="#1c2640" stroke="#475569" stroke-width="1"/>
-  <text x="460" y="275" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Player.js</text>
+  <rect x="442" y="188" width="138" height="52" rx="3" fill="#fbfaf7" stroke="#bfb39f" stroke-width="1"/>
+  <text x="454" y="209" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">HeuristicAI.js</text>
+  <text x="454" y="227" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5">Threat &amp; tempo scoring</text>
 
-  <rect x="512" y="248" width="80" height="46" rx="8" fill="#1c2640" stroke="#475569" stroke-width="1"/>
-  <text x="552" y="275" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="11">Dice.js</text>
+  <rect x="292" y="254" width="88" height="40" rx="3" fill="#fbfaf7" stroke="#bfb39f" stroke-width="1"/>
+  <text x="336" y="278" text-anchor="middle" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11">Piece.js</text>
 
-  <text x="460" y="335" text-anchor="middle" fill="#52e0c4" font-family="monospace" font-size="11">Events: stateChange • roll • move • capture • gameOver</text>
+  <rect x="392" y="254" width="88" height="40" rx="3" fill="#fbfaf7" stroke="#bfb39f" stroke-width="1"/>
+  <text x="436" y="278" text-anchor="middle" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11">Player.js</text>
 
-  <!-- UI Layer -->
-  <rect x="670" y="70" width="210" height="290" rx="14" fill="#141b2d" stroke="#2a9d8f" stroke-width="1.8"/>
-  <text x="775" y="98" text-anchor="middle" fill="#52e0c4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">BROWSER UI LAYER</text>
+  <rect x="492" y="254" width="88" height="40" rx="3" fill="#fbfaf7" stroke="#bfb39f" stroke-width="1"/>
+  <text x="536" y="278" text-anchor="middle" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11">Dice.js</text>
 
-  <rect x="690" y="116" width="170" height="62" rx="8" fill="#1c2640" stroke="#2a9d8f" stroke-width="1"/>
-  <text x="775" y="140" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="12">UIController.js</text>
-  <text x="775" y="160" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Dice • Move Cards • Modals</text>
+  <text x="292" y="318" fill="#665d53" font-family="ui-monospace, Menlo, monospace" font-size="10">emits: stateChange, roll, move, capture, gameOver</text>
 
-  <rect x="690" y="194" width="170" height="62" rx="8" fill="#1c2640" stroke="#2a9d8f" stroke-width="1"/>
-  <text x="775" y="218" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="12">BoardRenderer.js</text>
-  <text x="775" y="238" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">15×15 Grid • Stacked Tokens</text>
+  <!-- Right column: Browser UI -->
+  <rect x="648" y="80" width="200" height="254" rx="4" fill="#f5f1e8" stroke="#bfb39f" stroke-width="1.2"/>
+  <text x="664" y="102" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="600">BROWSER UI  (src/ui/)</text>
+  <line x1="664" y1="110" x2="832" y2="110" stroke="#dcd3c4" stroke-width="1"/>
 
-  <rect x="690" y="272" width="170" height="62" rx="8" fill="#1c2640" stroke="#2a9d8f" stroke-width="1"/>
-  <text x="775" y="296" text-anchor="middle" fill="#f1f5f9" font-family="monospace" font-size="12">SoundEffects.js</text>
-  <text x="775" y="316" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Web Audio API Synth</text>
+  <rect x="664" y="124" width="168" height="54" rx="3" fill="#ffffff" stroke="#bfb39f" stroke-width="1"/>
+  <text x="676" y="145" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">UIController.js</text>
+  <text x="676" y="163" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5">Dice, moves, keys, bot timer</text>
 
-  <!-- Tests Box -->
-  <rect x="40" y="220" width="210" height="140" rx="12" fill="#171f33" stroke="#e63946" stroke-width="1.5"/>
-  <text x="145" y="250" text-anchor="middle" fill="#ff6b78" font-family="system-ui, sans-serif" font-size="13" font-weight="700">VERIFICATION &amp; CI</text>
-  <text x="145" y="278" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="12">tests/engine.test.js</text>
-  <text x="145" y="302" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Node.js Native Test Runner</text>
-  <text x="145" y="324" text-anchor="middle" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11">Deterministic PRNG Matches</text>
-  <text x="145" y="346" text-anchor="middle" fill="#f7d774" font-family="system-ui, sans-serif" font-size="10.5">GitHub Actions (Ubuntu + macOS)</text>
+  <rect x="664" y="192" width="168" height="54" rx="3" fill="#ffffff" stroke="#bfb39f" stroke-width="1"/>
+  <text x="676" y="213" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">BoardRenderer.js</text>
+  <text x="676" y="231" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5">15×15 grid &amp; piece stacking</text>
+
+  <rect x="664" y="260" width="168" height="54" rx="3" fill="#ffffff" stroke="#bfb39f" stroke-width="1"/>
+  <text x="676" y="281" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="600">SoundEffects.js</text>
+  <text x="676" y="299" fill="#665d53" font-family="-apple-system, sans-serif" font-size="10.5">Web Audio API tones</text>
 
   <!-- Arrows -->
-  <line x1="250" y1="120" x2="300" y2="120" stroke="#d4af37" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="250" y1="285" x2="300" y2="285" stroke="#d4af37" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="615" y1="150" x2="665" y2="150" stroke="#d4af37" stroke-width="2" marker-end="url(#arrow)"/>
-  <line x1="665" y1="225" x2="615" y2="225" stroke="#d4af37" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="224" y1="133" x2="270" y2="133" stroke="#3b2b20" stroke-width="1.4" marker-end="url(#arr)"/>
+  <line x1="224" y1="274" x2="270" y2="274" stroke="#7a6f63" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#arr-muted)"/>
+
+  <line x1="596" y1="150" x2="642" y2="150" stroke="#3b2b20" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="619" y="142" text-anchor="middle" fill="#665d53" font-family="-apple-system, sans-serif" font-size="9.5">events</text>
+
+  <line x1="642" y1="214" x2="596" y2="214" stroke="#3b2b20" stroke-width="1.4" marker-end="url(#arr)"/>
+  <text x="619" y="206" text-anchor="middle" fill="#665d53" font-family="-apple-system, sans-serif" font-size="9.5">actions</text>
 </svg>

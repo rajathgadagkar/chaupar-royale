@@ -1,67 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 420" width="820" height="420">
-  <rect width="820" height="420" rx="16" fill="#0d121f" stroke="#2a3552" stroke-width="1.5"/>
-  <text x="410" y="34" text-anchor="middle" fill="#f7d774" font-family="system-ui, sans-serif" font-size="17" font-weight="700" letter-spacing="1">15×15 CRUCIFORM BOARD TOPOLOGY &amp; 56-STEP LIFECYCLE</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 390" width="820" height="390">
+  <rect width="820" height="390" fill="#fbfaf7" stroke="#dcd3c4" stroke-width="1"/>
 
-  <!-- Left: Mini Cruciform Board Diagram -->
-  <g transform="translate(55, 58)">
-    <rect x="0" y="0" width="300" height="300" rx="12" fill="#151c2e" stroke="#d4af37" stroke-width="2"/>
-    <!-- 4 Corner Sanctuaries -->
-    <rect x="10" y="10" width="110" height="110" rx="8" fill="rgba(230,57,70,0.28)" stroke="#e63946" stroke-width="1.5"/>
-    <text x="65" y="70" text-anchor="middle" fill="#ff8a93" font-family="system-ui, sans-serif" font-size="13" font-weight="700">RUBY</text>
-    <text x="65" y="88" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #0</text>
+  <text x="32" y="34" fill="#221d18" font-family="Georgia, serif" font-size="16" font-weight="700">Board Geometry &amp; Piece Lifecycle</text>
+  <text x="32" y="52" fill="#665d53" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">Symmetric 15×15 cruciform layout with 52 perimeter cells, 8 safe castles (✕), and four 5-cell home lanes</text>
 
-    <rect x="180" y="10" width="110" height="110" rx="8" fill="rgba(244,162,97,0.28)" stroke="#f4a261" stroke-width="1.5"/>
-    <text x="235" y="70" text-anchor="middle" fill="#ffd166" font-family="system-ui, sans-serif" font-size="13" font-weight="700">AMBER</text>
-    <text x="235" y="88" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #13</text>
+  <!-- Left: Clean Cruciform Board Schematic -->
+  <g transform="translate(36, 74)">
+    <rect x="0" y="0" width="286" height="286" rx="4" fill="#faf7f0" stroke="#3b2b20" stroke-width="2"/>
 
-    <rect x="180" y="180" width="110" height="110" rx="8" fill="rgba(42,157,143,0.28)" stroke="#2a9d8f" stroke-width="1.5"/>
-    <text x="235" y="240" text-anchor="middle" fill="#52e0c4" font-family="system-ui, sans-serif" font-size="13" font-weight="700">EMERALD</text>
-    <text x="235" y="258" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #26</text>
+    <!-- Corner Yards -->
+    <rect x="6" y="6" width="106" height="106" fill="#f6e1de" stroke="#b8322a" stroke-width="1"/>
+    <text x="59" y="56" text-anchor="middle" fill="#b8322a" font-family="Georgia, serif" font-size="12.5" font-weight="700">Ruby</text>
+    <text x="59" y="73" text-anchor="middle" fill="#665d53" font-family="ui-monospace, Menlo, monospace" font-size="10">start: 0</text>
 
-    <rect x="10" y="180" width="110" height="110" rx="8" fill="rgba(58,134,255,0.28)" stroke="#3a86ff" stroke-width="1.5"/>
-    <text x="65" y="240" text-anchor="middle" fill="#7cb2ff" font-family="system-ui, sans-serif" font-size="13" font-weight="700">SAPPHIRE</text>
-    <text x="65" y="258" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="10">Start: #39</text>
+    <rect x="174" y="6" width="106" height="106" fill="#f8ead3" stroke="#c97a16" stroke-width="1"/>
+    <text x="227" y="56" text-anchor="middle" fill="#c97a16" font-family="Georgia, serif" font-size="12.5" font-weight="700">Amber</text>
+    <text x="227" y="73" text-anchor="middle" fill="#665d53" font-family="ui-monospace, Menlo, monospace" font-size="10">start: 13</text>
+
+    <rect x="174" y="174" width="106" height="106" fill="#dceee7" stroke="#1e7a5c" stroke-width="1"/>
+    <text x="227" y="224" text-anchor="middle" fill="#1e7a5c" font-family="Georgia, serif" font-size="12.5" font-weight="700">Emerald</text>
+    <text x="227" y="241" text-anchor="middle" fill="#665d53" font-family="ui-monospace, Menlo, monospace" font-size="10">start: 26</text>
+
+    <rect x="6" y="174" width="106" height="106" fill="#dee8f4" stroke="#26538d" stroke-width="1"/>
+    <text x="59" y="224" text-anchor="middle" fill="#26538d" font-family="Georgia, serif" font-size="12.5" font-weight="700">Sapphire</text>
+    <text x="59" y="241" text-anchor="middle" fill="#665d53" font-family="ui-monospace, Menlo, monospace" font-size="10">start: 39</text>
 
     <!-- Home Lanes -->
-    <rect x="28" y="140" width="92" height="20" rx="4" fill="rgba(230,57,70,0.45)"/>
-    <rect x="140" y="28" width="20" height="92" rx="4" fill="rgba(244,162,97,0.45)"/>
-    <rect x="180" y="140" width="92" height="20" rx="4" fill="rgba(42,157,143,0.45)"/>
-    <rect x="140" y="180" width="20" height="92" rx="4" fill="rgba(58,134,255,0.45)"/>
+    <rect x="24" y="133" width="88" height="20" fill="#f6e1de" stroke="#dcd3c4" stroke-width="0.8"/>
+    <rect x="133" y="24" width="20" height="88" fill="#f8ead3" stroke="#dcd3c4" stroke-width="0.8"/>
+    <rect x="174" y="133" width="88" height="20" fill="#dceee7" stroke="#dcd3c4" stroke-width="0.8"/>
+    <rect x="133" y="174" width="20" height="88" fill="#dee8f4" stroke="#dcd3c4" stroke-width="0.8"/>
 
-    <!-- Central Charkoni -->
-    <rect x="122" y="122" width="56" height="56" rx="6" fill="#111726" stroke="#f7d774" stroke-width="2"/>
-    <text x="150" y="157" text-anchor="middle" fill="#f7d774" font-size="22">♛</text>
+    <!-- Outer Track Guides -->
+    <rect x="112" y="6" width="62" height="106" fill="none" stroke="#bfb39f" stroke-width="1"/>
+    <rect x="112" y="174" width="62" height="106" fill="none" stroke="#bfb39f" stroke-width="1"/>
+    <rect x="6" y="112" width="106" height="62" fill="none" stroke="#bfb39f" stroke-width="1"/>
+    <rect x="174" y="112" width="106" height="62" fill="none" stroke="#bfb39f" stroke-width="1"/>
 
-    <!-- Safe Stars -->
-    <text x="34" y="135" fill="#f7d774" font-size="13">★</text>
-    <text x="126" y="55" fill="#f7d774" font-size="13">✦</text>
-    <text x="163" y="36" fill="#f7d774" font-size="13">★</text>
-    <text x="242" y="135" fill="#f7d774" font-size="13">✦</text>
-    <text x="258" y="174" fill="#f7d774" font-size="13">★</text>
-    <text x="163" y="254" fill="#f7d774" font-size="13">✦</text>
-    <text x="126" y="274" fill="#f7d774" font-size="13">★</text>
-    <text x="48" y="174" fill="#f7d774" font-size="13">✦</text>
+    <!-- Center Charkoni -->
+    <rect x="112" y="112" width="62" height="62" fill="#faf7f0" stroke="#3b2b20" stroke-width="1.4"/>
+    <line x1="112" y1="112" x2="174" y2="174" stroke="#3b2b20" stroke-width="0.9" stroke-opacity="0.5"/>
+    <line x1="174" y1="112" x2="112" y2="174" stroke="#3b2b20" stroke-width="0.9" stroke-opacity="0.5"/>
+    <polygon points="143,131 155,143 143,155 131,143" fill="#faf7f0" stroke="#3b2b20" stroke-width="1.2"/>
+    <circle cx="143" cy="143" r="3" fill="#3b2b20"/>
+
+    <!-- Safe Castles (✕) with indices -->
+    <text x="30" y="128" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕</text>
+    <text x="118" y="47" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11">✕</text>
+    <text x="157" y="31" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕</text>
+    <text x="235" y="128" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11">✕</text>
+    <text x="250" y="167" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕</text>
+    <text x="157" y="246" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11">✕</text>
+    <text x="118" y="264" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11" font-weight="700">✕</text>
+    <text x="44" y="167" fill="#3b2b20" font-family="ui-monospace, monospace" font-size="11">✕</text>
   </g>
 
-  <!-- Right: Token Step Lifecycle -->
-  <g transform="translate(400, 68)">
-    <text x="0" y="16" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="14" font-weight="700">Token Progression Pipeline</text>
+  <!-- Right: 4-Stage Progression Table -->
+  <g transform="translate(362, 74)">
+    <text x="0" y="14" fill="#221d18" font-family="Georgia, serif" font-size="13.5" font-weight="700">56-Step Progression</text>
 
-    <rect x="0" y="34" width="370" height="54" rx="10" fill="#172036" stroke="#475569"/>
-    <text x="16" y="57" fill="#f7d774" font-family="monospace" font-size="12.5" font-weight="700">1. BASE SANCTUARY (stepsTaken = -1)</text>
-    <text x="16" y="76" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Roll a 6 on either die to deploy onto Start Castle (#startIndex).</text>
+    <rect x="0" y="28" width="424" height="58" rx="4" fill="#ffffff" stroke="#dcd3c4" stroke-width="1"/>
+    <rect x="0" y="28" width="4" height="58" rx="1" fill="#bfb39f"/>
+    <text x="16" y="48" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">1. Base Yard  (stepsTaken = -1)</text>
+    <text x="16" y="68" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Roll a 6 on either die to enter play at the house start square.</text>
 
-    <rect x="0" y="102" width="370" height="62" rx="10" fill="#172036" stroke="#3a86ff"/>
-    <text x="16" y="125" fill="#7cb2ff" font-family="monospace" font-size="12.5" font-weight="700">2. OUTER TRACK (stepsTaken = 0..50)</text>
-    <text x="16" y="144" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Clockwise 52-square ring. Captures active outside the 8 Safe</text>
-    <text x="16" y="158" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Sanctuaries: {0, 8, 13, 21, 26, 34, 39, 47}.</text>
+    <rect x="0" y="96" width="424" height="62" rx="4" fill="#ffffff" stroke="#dcd3c4" stroke-width="1"/>
+    <rect x="0" y="96" width="4" height="62" rx="1" fill="#26538d"/>
+    <text x="16" y="116" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">2. Outer Perimeter  (stepsTaken = 0..50)</text>
+    <text x="16" y="135" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Clockwise ring: index = (startIndex + stepsTaken) % 52.</text>
+    <text x="16" y="150" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Captures apply outside safe castles {0, 8, 13, 21, 26, 34, 39, 47}.</text>
 
-    <rect x="0" y="178" width="370" height="54" rx="10" fill="#172036" stroke="#2a9d8f"/>
-    <text x="16" y="201" fill="#52e0c4" font-family="monospace" font-size="12.5" font-weight="700">3. COLORED HOME LANE (stepsTaken = 51..55)</text>
-    <text x="16" y="220" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Private 5-tile sanctuary corridor immune to opponent captures.</text>
+    <rect x="0" y="168" width="424" height="54" rx="4" fill="#ffffff" stroke="#dcd3c4" stroke-width="1"/>
+    <rect x="0" y="168" width="4" height="54" rx="1" fill="#1e7a5c"/>
+    <text x="16" y="188" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">3. Home Column  (stepsTaken = 51..55)</text>
+    <text x="16" y="207" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Private 5-square colored lane; pieces here cannot be captured.</text>
 
-    <rect x="0" y="246" width="370" height="54" rx="10" fill="#172036" stroke="#d4af37"/>
-    <text x="16" y="269" fill="#f7d774" font-family="monospace" font-size="12.5" font-weight="700">4. CHARKONI CROWN (stepsTaken = 56)</text>
-    <text x="16" y="288" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11.5">Exact roll required. Awards Bonus Roll; 4 crowned tokens = Victory.</text>
+    <rect x="0" y="232" width="424" height="54" rx="4" fill="#ffffff" stroke="#dcd3c4" stroke-width="1"/>
+    <rect x="0" y="232" width="4" height="54" rx="1" fill="#3b2b20"/>
+    <text x="16" y="252" fill="#221d18" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="700">4. Charkoni Center  (stepsTaken = 56)</text>
+    <text x="16" y="271" fill="#665d53" font-family="-apple-system, sans-serif" font-size="11">Exact roll required. Awards a bonus roll; 4 finished pieces win.</text>
   </g>
 </svg>

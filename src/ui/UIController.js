@@ -1,7 +1,6 @@
 /**
- * @fileoverview Coordinates the GameEngine with DOM controls, 3D pip dice rendering,
- * tactical split-dice move cards, player HUD progress bars, live chronicle, AI pacing,
- * and setup/victory modals.
+ * @fileoverview Coordinates the GameEngine with DOM controls, ivory pip dice rendering,
+ * split-dice move list, player progress, move log, bot pacing, and modals.
  * @author Rajath Gadagkar <rajathgadagkar@gmail.com>
  */
 
@@ -50,16 +49,13 @@ export class UIController {
       soundToggleBtn: document.getElementById('soundToggleBtn'),
       newMatchBtn: document.getElementById('newMatchBtn'),
       rulesBtn: document.getElementById('rulesBtn'),
-      // Setup modal
       setupModal: document.getElementById('setupModal'),
       playerCountSelect: document.getElementById('playerCountSelect'),
       seatConfigList: document.getElementById('seatConfigList'),
       startMatchBtn: document.getElementById('startMatchBtn'),
       closeSetupBtn: document.getElementById('closeSetupBtn'),
-      // Rules modal
       rulesModal: document.getElementById('rulesModal'),
       closeRulesBtn: document.getElementById('closeRulesBtn'),
-      // Victory modal
       victoryModal: document.getElementById('victoryModal'),
       victoryTitle: document.getElementById('victoryTitle'),
       victorySubtitle: document.getElementById('victorySubtitle'),
@@ -69,7 +65,6 @@ export class UIController {
   }
 
   _bindEvents() {
-    // Engine subscriptions
     this.engine.on('stateChange', (state) => this._renderState(state));
     this.engine.on('roll', () => {
       this.sound.playDiceRoll();
@@ -89,7 +84,6 @@ export class UIController {
       this._showVictoryModal(winner, state);
     });
 
-    // Direct token clicking on board (auto-picks if only 1 move exists for that piece, or highlights its moves)
     this.boardRenderer.onTokenClick = (pieceId) => {
       const state = this.engine.getState();
       if (state.phase !== PHASES.SELECT_MOVE || state.currentPlayer.isAI) return;
@@ -97,23 +91,19 @@ export class UIController {
       if (matching.length === 1) {
         this.engine.applyMove(matching[0].id);
       } else if (matching.length > 1) {
-        // Prefer combined move if available, otherwise first single-die move
         const combined = matching.find((m) => m.diceIndices.length === 2);
         this.engine.applyMove((combined || matching[0]).id);
       }
     };
 
-    // Roll button
     this.el.rollBtn.addEventListener('click', () => this._handleHumanRoll());
 
-    // Audio toggle
     this.el.soundToggleBtn.addEventListener('click', () => {
       const on = this.sound.toggle();
-      this.el.soundToggleBtn.textContent = on ? '🔊 Sound On' : '🔇 Muted';
+      this.el.soundToggleBtn.textContent = on ? 'Sound: On' : 'Sound: Off';
       this.el.soundToggleBtn.setAttribute('aria-pressed', String(on));
     });
 
-    // Modals
     this.el.newMatchBtn.addEventListener('click', () => this._openModal(this.el.setupModal));
     this.el.closeSetupBtn.addEventListener('click', () => this._closeModal(this.el.setupModal));
     this.el.playerCountSelect.addEventListener('change', (e) => {
@@ -129,7 +119,6 @@ export class UIController {
       this._openModal(this.el.setupModal);
     });
 
-    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (this._isAnyModalOpen()) {
         if (e.key === 'Escape') {
@@ -176,7 +165,6 @@ export class UIController {
     this._renderMoves(state);
     this._renderChronicle(state);
 
-    // Schedule automated AI action if active faction is computer-controlled
     if (state.phase !== PHASES.GAME_OVER && state.currentPlayer.isAI) {
       this._scheduleAITurn(state);
     }
@@ -187,9 +175,8 @@ export class UIController {
     this.el.turnNumber.textContent = `Turn ${state.turnNumber}`;
     this.el.turnBadge.innerHTML = `
       <span class="dot" style="background:${p.hex}"></span>
-      <span>${p.name}${p.isAI ? ' (AI)' : ''}</span>
+      <span>${p.name}${p.isAI ? ' (Bot)' : ''}</span>
     `;
-    this.el.turnBadge.style.borderColor = p.hex;
   }
 
   _renderRoster(state) {
@@ -207,16 +194,16 @@ export class UIController {
           <span class="roster-card__name">
             <span class="dot" style="background:${p.hex}"></span>
             ${p.name}
-            <span class="tag">${p.isAI ? 'AI' : 'Human'}</span>
+            <span class="tag">${p.isAI ? 'Bot' : 'Human'}</span>
           </span>
-          <span class="roster-card__crowns">♛ ${p.finishedCount}/4</span>
+          <span class="roster-card__crowns">${p.finishedCount}/4 home</span>
         </div>
         <div class="progress-bar">
           <div class="progress-bar__fill" style="width:${p.progressPercent}%; background:${p.hex}"></div>
         </div>
         <div class="roster-card__meta">
-          <span>${p.progressPercent}% complete</span>
-          <span>⚔ ${p.stats.captures} captures</span>
+          <span>${p.progressPercent}%</span>
+          <span>${p.stats.captures} ${p.stats.captures === 1 ? 'capture' : 'captures'}</span>
         </div>
       `;
       this.el.playerRoster.appendChild(card);
@@ -237,22 +224,22 @@ export class UIController {
     );
 
     if (!roll) {
-      this.el.diceSummary.textContent = 'Press Roll Dice (or Space) to begin';
+      this.el.diceSummary.textContent = 'Press Space or Roll Dice';
     } else if (state.phase === PHASES.SELECT_MOVE) {
-      const rem = state.remainingDice.join(' & ');
-      this.el.diceSummary.textContent = `Rolled ${roll.dieA} + ${roll.dieB} = ${roll.sum} • Remaining: [${rem}]`;
+      const rem = state.remainingDice.join(', ');
+      this.el.diceSummary.textContent = `Rolled ${roll.dieA} + ${roll.dieB} (left: ${rem})`;
     } else {
-      this.el.diceSummary.textContent = `Last roll: ${roll.dieA} & ${roll.dieB} (Sum ${roll.sum})`;
+      this.el.diceSummary.textContent = `Last roll: ${roll.dieA} + ${roll.dieB}`;
     }
 
     const canHumanRoll = state.phase === PHASES.AWAITING_ROLL && !state.currentPlayer.isAI;
     this.el.rollBtn.disabled = !canHumanRoll;
     this.el.rollBtn.style.setProperty('--btn-accent', state.currentPlayer.hex);
     this.el.rollBtn.textContent = state.currentPlayer.isAI
-      ? `${state.currentPlayer.name} (AI) thinking...`
+      ? `${state.currentPlayer.name} moving...`
       : state.phase === PHASES.SELECT_MOVE
-        ? 'Select a Move Below'
-        : `Roll Dice (${state.currentPlayer.name})`;
+        ? 'Choose a move'
+        : 'Roll Dice';
   }
 
   _renderSingleDie(dieEl, value, isAvailable) {
@@ -269,7 +256,6 @@ export class UIController {
   _animateDice() {
     [this.el.dieA, this.el.dieB].forEach((die) => {
       die.classList.remove('die--rolling');
-      // Force reflow to restart animation
       void die.offsetWidth;
       die.classList.add('die--rolling');
     });
@@ -279,24 +265,24 @@ export class UIController {
     this.el.movesContainer.innerHTML = '';
 
     if (state.phase === PHASES.GAME_OVER) {
-      this.el.movesHint.textContent = `${state.winner.name} claimed the Charkoni Crown!`;
+      this.el.movesHint.textContent = `${state.winner.name} won the match.`;
       return;
     }
 
     if (state.phase !== PHASES.SELECT_MOVE) {
       this.el.movesHint.textContent = state.currentPlayer.isAI
         ? `${state.currentPlayer.name} is rolling...`
-        : 'Roll the dice to generate tactical moves.';
+        : 'Roll to see available moves.';
       return;
     }
 
     if (state.currentPlayer.isAI) {
-      this.el.movesHint.textContent = `${state.currentPlayer.name} (AI) is evaluating ${state.legalMoves.length} legal moves...`;
+      this.el.movesHint.textContent = `${state.currentPlayer.name} is choosing a move...`;
       return;
     }
 
     this.el.movesHint.textContent =
-      'Click a move card (keys 1–9) or click a glowing token directly on the board:';
+      'Select a move below or click a highlighted piece on the board.';
 
     state.legalMoves.forEach((move, idx) => {
       const btn = document.createElement('button');
@@ -307,21 +293,21 @@ export class UIController {
 
       const dieBadge =
         move.diceValues.length === 2
-          ? `${move.diceValues[0]} + ${move.diceValues[1]}`
-          : `Die ${move.diceValues[0]}`;
+          ? `${move.diceValues[0]}+${move.diceValues[1]}`
+          : `${move.diceValues[0]}`;
 
       const actionTitle =
         move.type === 'deploy'
-          ? `Deploy Token #${move.pieceLabel} to Start`
+          ? `Enter piece #${move.pieceLabel}`
           : move.finishesPiece
-            ? `Crown Token #${move.pieceLabel} (+${move.distance})`
-            : `Move Token #${move.pieceLabel} (+${move.distance})`;
+            ? `Finish piece #${move.pieceLabel} (+${move.distance})`
+            : `Piece #${move.pieceLabel} (+${move.distance})`;
 
       const badges = [];
-      if (move.captures.length > 0) badges.push(`⚔ Capture`);
-      if (move.finishesPiece) badges.push(`♛ Charkoni +Bonus`);
-      else if (move.entersHomeLane) badges.push(`🏠 Home Lane`);
-      else if (move.isSafeLanding) badges.push(`★ Safe`);
+      if (move.captures.length > 0) badges.push('Capture');
+      if (move.finishesPiece) badges.push('Home');
+      else if (move.entersHomeLane) badges.push('Home lane');
+      else if (move.isSafeLanding) badges.push('Safe');
 
       btn.innerHTML = `
         <div class="move-card__main">
@@ -350,7 +336,7 @@ export class UIController {
     for (const entry of state.history.slice(0, 18)) {
       const li = document.createElement('li');
       li.className = 'chronicle__item';
-      const color = FACTIONS[entry.factionId]?.hex || '#d4af37';
+      const color = FACTIONS[entry.factionId]?.hex || '#8f8579';
       li.innerHTML = `
         <span class="chronicle__dot" style="background:${color}"></span>
         <span class="chronicle__text">${entry.message}</span>
@@ -401,7 +387,7 @@ export class UIController {
         </div>
         <select class="select-input" data-faction="${factionId}">
           <option value="human" ${idx === 0 ? 'selected' : ''}>Human</option>
-          <option value="ai" ${idx > 0 ? 'selected' : ''}>AI Bot</option>
+          <option value="ai" ${idx > 0 ? 'selected' : ''}>Bot</option>
         </select>
       `;
       this.el.seatConfigList.appendChild(row);
@@ -421,16 +407,16 @@ export class UIController {
   }
 
   _showVictoryModal(winner, state) {
-    this.el.victoryTitle.textContent = `${winner.name} Wins the Crown!`;
-    this.el.victorySubtitle.textContent = `Completed in ${state.turnNumber} turns with ${winner.stats.captures} capture(s).`;
+    this.el.victoryTitle.textContent = `${winner.name} wins`;
+    this.el.victorySubtitle.textContent = `Finished in ${state.turnNumber} turns (${winner.stats.captures} ${winner.stats.captures === 1 ? 'capture' : 'captures'}).`;
 
     const sorted = [...state.players].sort((a, b) => b.progressPercent - a.progressPercent);
     this.el.victoryStats.innerHTML = sorted
       .map(
         (p, idx) => `
         <div class="victory-row">
-          <span>#${idx + 1} <span class="dot" style="background:${p.hex}"></span> ${p.name}</span>
-          <span>♛ ${p.finishedCount}/4 • ${p.progressPercent}% • ⚔ ${p.stats.captures}</span>
+          <span>${idx + 1}. <span class="dot" style="background:${p.hex}"></span> ${p.name}</span>
+          <span>${p.finishedCount}/4 home · ${p.progressPercent}% · ${p.stats.captures} cap</span>
         </div>
       `
       )
